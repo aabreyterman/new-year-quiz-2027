@@ -80,7 +80,10 @@ const rounds=[
  q('🤨','В 2026-м завирусилось слово «шуешь». Представьте: мама сказала, что купила ещё 10 кг мандаринов, а вы ответили «шуешь?». Что значит это слово?','«Ты шутишь?»','Сокращение стало популярным благодаря роликам с ИИ.',{options:['Шуршишь?','Спешишь?','Ты шутишь?','Что ешь?'],correct:2,source:S.words}),
  q('🎮','Какая долгожданная видеоигра вышла 19 ноября 2026 года и стала одной из самых обсуждаемых тем года?','GTA VI','Релиз Grand Theft Auto VI оказался в числе главных событий русскоязычных соцсетей.',{options:['Minecraft 2','The Sims 6','GTA VI','Tetris 2026'],correct:2,source:S.game}),
  q('🐈','В 2026 году вышел фильм «Простоквашино». Кто написал оригинальную повесть «Дядя Фёдор, пёс и кот»?','Эдуард Успенский','Повесть вышла в 1974 году. У хозяйственного Матроскина был даже реальный прототип!',{options:['Григорий Остер','Николай Носов','Корней Чуковский','Эдуард Успенский'],correct:3,source:['Культура.РФ','https://www.culture.ru/persons/9970/eduard-uspenskii']}),
- q('🔑','В 2026 году вышел «Буратино». Кто написал русскую сказку «Золотой ключик, или Приключения Буратино»?','Алексей Толстой','Не Лев Толстой! Алексей Толстой переосмыслил историю Пиноккио для отечественных читателей.',{options:['Лев Толстой','Алексей Толстой','Самуил Маршак','Александр Пушкин'],correct:1,source:['Культура.РФ','https://www.culture.ru/materials/253749/zolotoi-klyuchik']})
+ q('🔑','В 2026 году вышел «Буратино». Кто написал русскую сказку «Золотой ключик, или Приключения Буратино»?','Алексей Толстой','Не Лев Толстой! Алексей Толстой переосмыслил историю Пиноккио для отечественных читателей.',{options:['Лев Толстой','Алексей Толстой','Самуил Маршак','Александр Пушкин'],correct:1,source:['Культура.РФ','https://www.culture.ru/materials/253749/zolotoi-klyuchik']}),
+ q('🏀','Мем «6–7» завирусился благодаря роликам с каким видом спорта?','Баскетбол','Школьники повторяли числа с характерным жестом. Вирусные ролики были связаны с баскетболом и ростом игрока Ламело Болла: 6 футов 7 дюймов.',{options:['Волейбол','Баскетбол','Футбол','Хоккей'],correct:1,source:['Т—Ж, история мема 6–7','https://t-j.ru/explain-this-mem-67/']}),
+ q('😎','Подросток говорит: «Бабушка сегодня всех могнула своим новогодним нарядом». Что это значит?','Затмила всех, оказалась круче остальных','В 2026 году «могнуть» стало одним из главных поисковых слов по данным Яндекса.',{options:['Всех рассмешила','Всех удивила своей строгостью','Затмила всех','Перепутала наряды'],correct:2,source:S.words}),
+ q('📼','В 2026 году в соцсетях стал популярным ностальгический тренд «Верните …». В каком году прошла Олимпиада в Рио, а на улицах впервые ловили покемонов в Pokémon GO?','2016 год','Десять лет спустя в соцсетях вспоминали 2016-й и просили его вернуть.',{seconds:35,source:['Чемпионат, рейтинг мемов 2026','https://www.championat.ru/cybersport/news-6740004-siks-seven-cheremsha-i-burmalda-nazvany-glavnye-memy-2026-goda-v-runete.html']})
  ]},
  {name:'Кто ближе?',sub:'Никаких вариантов. Просто угадай число.',icon:'🎯',color:'gold',questions:[
  q('💰','Сколько МИЛЛИАРДОВ рублей собрал «Чебурашка 2» по данным на конец декабря 2026 года?','6,1 млрд ₽','Ориентир — данные, опубликованные 28 декабря. Можно писать число с десятичной дробью.',{type:'number',source:S.cinema}),
@@ -156,6 +159,9 @@ const mainReactions=[
  ['🎮','«Ещё пять минут поиграю» — легендарная фраза всех поколений.'],
  ['🐈','Матроскин бы просто завёл таблицу расходов на праздник.'],
  ['🤥','Буратино, когда его спросили, кто доел конфеты.'],
+ ['🏀','Ведущий: «Шесть-семь!» Родители: «А окончательная оценка какая?»'],
+ ['😎','Бабушка: «Я не знаю, что такое могнуть, но я тут главная».'],
+ ['📼','Родители: «Да это же было вчера!» Подростки: «Это история».'],
  ['💸','Посчитали бюджет праздника. Подозрительно похожие эмоции.'],
  ['⚽','Когда все родственники одновременно становятся тренерами сборной.'],
  ['⏳','Гагарин успел облететь Землю быстрее, чем некоторые собираются в гости.'],
@@ -188,9 +194,9 @@ const mainReactions=[
 const $=id=>document.getElementById(id);
 const stage=$('stage'),footer=$('footer'),fx=$('fx');
 const KEY='god-derzhis-2027-v1';
-const initial={screen:'home',players:3,scales:true,sound:true,segment:'main',index:0,revealed:false,memoryHidden:false,winner:'',bonusPlayed:false,stopwatchTimes:[],wordGame:null,visualDone:false,version:3};
+const initial={screen:'home',players:3,scales:true,sound:true,segment:'main',index:0,revealed:false,memoryHidden:false,winner:'',bonusPlayed:false,stopwatchTimes:[],wordGame:null,visualDone:false,version:4};
 let state={...initial};
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&['home','rules','play','break','finish','winner'].includes(saved.screen)){state={...initial,...saved};if(!saved.version&&saved.screen==='home')state.scales=true;state.version=3;}}catch{}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&['home','rules','play','break','finish','winner'].includes(saved.screen)){state={...initial,...saved};if(!saved.version&&saved.screen==='home')state.scales=true;if((saved.version||0)<4&&saved.screen==='play'&&saved.segment==='main'&&saved.index>=15)state.index+=3;state.version=4;}}catch{}
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function storeState(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}}
 function button(label,act,style='primary',more=''){return '<button class="'+style+'" data-action="'+act+'" '+more+'>'+label+'</button>'}
@@ -220,10 +226,10 @@ function confetti(count=35){
 function plan(){
  if(state.segment==='bonus')return [{kind:'round',name:'А ещё?',sub:'12 дополнительных вопросов. Играйте сколько хочется.',icon:'🎉',color:'blue',bonus:true},...bonus.map((x,i)=>({...x,color:'blue',qnum:i+1,part:'bonus'}))];
  if(state.segment==='duel')return [{kind:'round',name:'Последняя дуэль',sub:'Только участники с равным результатом. Побеждает ближайшее число.',icon:'⚡',color:'gold',duel:true},...duels.map((x,i)=>({...x,color:'gold',qnum:i+1,part:'duel'}))];
- const result=[];
+ const result=[];let qnum=0;
  rounds.forEach((r,ri)=>{
   result.push({kind:'round',...r,ri});
-  r.questions.forEach((x,i)=>result.push({...x,color:r.color,ri,qnum:ri*6+i+1,part:'main'}));
+  r.questions.forEach((x,i)=>result.push({...x,color:r.color,ri,qnum:++qnum,part:'main'}));
   if(ri<4){const c=(ri===0&&!state.scales)?memoryChallenge:challenges[ri];result.push({...c,color:'blue',challengeNum:ri+1});}
  });
  result.push({kind:'word',name:'Слово на $50',color:'lime'});
@@ -252,7 +258,7 @@ function setColor(c){document.body.dataset.color=c||'gold'}
 function topStatus(){
  const item=state.screen==='play'?current():null;
  let label='НОВОГОДНИЙ СПЕЦВЫПУСК';
- if(item?.part==='main')label='ВОПРОС '+item.qnum+' / '+(rounds.length*6);
+ if(item?.part==='main')label='ВОПРОС '+item.qnum+' / '+(rounds.reduce((n,r)=>n+r.questions.length,0));
  else if(item?.part==='bonus')label='БОНУС '+item.qnum+' / 12';
  else if(item?.part==='duel')label='ФИНАЛЬНАЯ ДУЭЛЬ';
  else if(item?.kind==='word')label='КОМАНДНЫЙ БОНУС • +$50';
@@ -267,7 +273,7 @@ function setFooter(hint,controls){footer.innerHTML='<span class="footer-hint">'+
 function renderHome(){
  setColor('gold');
  const scaleButtons=[{label:'Есть',val:'yes',checked:state.scales===true},{label:'Нет / не знаю',val:'no',checked:state.scales===false}];
- stage.innerHTML=wrap('<div class="hero-layout"><div><div class="hero-kicker">31 ДЕКАБРЯ 2026 <span style="color:#ff8cbb">✦</span> 1 ЯНВАРЯ 2027</div><h1 class="hero-title">ГОД,<span class="outline">ДЕРЖИСЬ!</span></h1><p class="intro-copy">Большой семейный квиз: вспоминаем, кто пережил 2026-й, считаем, угадываем и соревнуемся за настоящий приз.</p><div class="hero-meta">'+tags([[ '36 вопросов' ],['6 с картинками'],['4 челленджа'],['12 бонусных'],['Слово на $50']])+'</div><div class="rules-strip"><div class="rule-mini"><strong>✍️ На бумаге</strong>Всё на бумаге, кроме командной игры.</div><div class="rule-mini"><strong>🤫 Без подсказок</strong>Никаких подсказок в телефоне.</div><div class="rule-mini"><strong>🏆 Один победитель</strong>Больше баллов = $100 (+$50 за слово).</div></div></div><div class="hero-right"><div class="money-stack"><div class="prize-card"><small>Главный приз</small><div class="prize-value">$100</div><p>Бонус за слово: ещё $50</p></div></div><div class="config"><div class="config-row"><label>Сколько игроков?</label><div class="seg" role="group" aria-label="Количество игроков">'+[2,3,4].map(n=>'<button class="'+(n===state.players?'active':'')+'" data-action="players-'+n+'" aria-pressed="'+(n===state.players)+'">'+n+'</button>').join('')+'</div></div><div class="config-row"><label>Есть кухонные весы?</label><div class="seg" role="group" aria-label="Кухонные весы">'+scaleButtons.map(s=>'<button class="'+(s.checked?'active':'')+'" data-action="scale-'+s.val+'" aria-pressed="'+s.checked+'">'+s.label+'</button>').join('')+'</div></div><p class="small-note">'+(state.scales===true?'Добавим челлендж на точный вес.':state.scales===false?'Вместо взвешивания будет челлендж на память.':'Выберите вариант — шоу подстроится под вас.')+'</p>'+button('Начать шоу','rules','primary large-start',state.scales===null?'disabled':'')+'</div></div></div>');
+ stage.innerHTML=wrap('<div class="hero-layout"><div><div class="hero-kicker">31 ДЕКАБРЯ 2026 <span style="color:#ff8cbb">✦</span> 1 ЯНВАРЯ 2027</div><h1 class="hero-title">ГОД,<span class="outline">ДЕРЖИСЬ!</span></h1><p class="intro-copy">Большой семейный квиз: вспоминаем, кто пережил 2026-й, считаем, угадываем и соревнуемся за настоящий приз.</p><div class="hero-meta">'+tags([[ '39 вопросов' ],['6 с картинками'],['4 челленджа'],['12 бонусных'],['Слово на $50']])+'</div><div class="rules-strip"><div class="rule-mini"><strong>✍️ На бумаге</strong>Всё на бумаге, кроме командной игры.</div><div class="rule-mini"><strong>🤫 Без подсказок</strong>Никаких подсказок в телефоне.</div><div class="rule-mini"><strong>🏆 Один победитель</strong>Больше баллов = $100 (+$50 за слово).</div></div></div><div class="hero-right"><div class="money-stack"><div class="prize-card"><small>Главный приз</small><div class="prize-value">$100</div><p>Бонус за слово: ещё $50</p></div></div><div class="config"><div class="config-row"><label>Сколько игроков?</label><div class="seg" role="group" aria-label="Количество игроков">'+[2,3,4].map(n=>'<button class="'+(n===state.players?'active':'')+'" data-action="players-'+n+'" aria-pressed="'+(n===state.players)+'">'+n+'</button>').join('')+'</div></div><div class="config-row"><label>Есть кухонные весы?</label><div class="seg" role="group" aria-label="Кухонные весы">'+scaleButtons.map(s=>'<button class="'+(s.checked?'active':'')+'" data-action="scale-'+s.val+'" aria-pressed="'+s.checked+'">'+s.label+'</button>').join('')+'</div></div><p class="small-note">'+(state.scales===true?'Добавим челлендж на точный вес.':state.scales===false?'Вместо взвешивания будет челлендж на память.':'Выберите вариант — шоу подстроится под вас.')+'</p>'+button('Начать шоу','rules','primary large-start',state.scales===null?'disabled':'')+'</div></div></div>');
  setFooter('Семейное шоу • готово к большому экрану',button('Что подготовить','prep','ghost'));
 }
 function renderRules(){
@@ -284,7 +290,7 @@ function renderQuestion(item){
  setColor(item.color);
  if(item.pic||item.sheet!==undefined){renderVisualQuestion(item);return;}
  const isNum=item.type==='number', isDuel=item.part==='duel';
- const num=item.part==='main'?'Вопрос '+item.qnum+' из '+(rounds.length*6):item.part==='bonus'?'Бонус '+item.qnum+' из 12':'Дуэль '+item.qnum+' из 3';
+ const num=item.part==='main'?'Вопрос '+item.qnum+' из '+(rounds.reduce((n,r)=>n+r.questions.length,0)):item.part==='bonus'?'Бонус '+item.qnum+' из 12':'Дуэль '+item.qnum+' из 3';
  const head='<div class="question-head">'+tags([[num],[(isNum?'КТО БЛИЖЕ?':'НАПИШИТЕ ОТВЕТ'),'type'],[isDuel?'Только для лидеров':item.points===2?'×2 БАЛЛА':'1 БАЛЛ']])+'</div>';
  if(state.revealed){
    const pts=isDuel?'У кого число ближе — тот побеждает. При равенстве — следующая дуэль.':isNum?'Минимальная абсолютная разница: '+item.points+' '+(item.points===2?'балла':'балл')+'. При равенстве — каждому.':'За верный ответ — '+item.points+' '+(item.points===2?'балла':'балл')+'.';
@@ -309,7 +315,7 @@ function visualMarkup(item){
  return '<div class="visual-photo visual-sheet" role="img" aria-label="Изображение для вопроса" style="background-position:'+pos+'"></div>';
 }
 function renderVisualQuestion(item){
- const head='<div class="question-head">'+tags([['Вопрос '+item.qnum+' из '+rounds.length*6],['ВИЗУАЛЬНЫЙ РАУНД','type'],[item.points===2?'×2 БАЛЛА':'1 БАЛЛ']])+'</div>';
+ const head='<div class="question-head">'+tags([['Вопрос '+item.qnum+' из '+(rounds.reduce((n,r)=>n+r.questions.length,0))],['ВИЗУАЛЬНЫЙ РАУНД','type'],[item.points===2?'×2 БАЛЛА':'1 БАЛЛ']])+'</div>';
  const options=item.options?'<div class="options visual-options">'+item.options.map((o,i)=>'<div class="opt stagger" style="--n:'+i+'"><span class="letter">'+['А','Б','В','Г'][i]+'</span><span>'+esc(o)+'</span></div>').join('')+'</div>':'';
  let side;
  if(state.revealed){
@@ -434,7 +440,7 @@ function goWord(){state.segment='main';state.index=plan().findIndex(x=>x.kind===
 function renderBreak(){
  setColor('gold');
  const afterBonus=state.bonusPlayed;
- stage.innerHTML=wrap('<div class="section-panel"><div class="round-icon">🏆</div><div class="eyebrow">'+(afterBonus?'БОНУСНЫЙ РАУНД ЗАВЕРШЁН':'36 ВОПРОСОВ ПОЗАДИ')+'</div><h1>Кто забирает<br>$'+prizeAmount()+'?</h1><p>Сложите все баллы на бумаге. Победитель — тот, у кого их больше всего.</p><div class="button-cluster">'+button('Объявить победителя','finish','primary large-start')+button('У нас ничья!','duel','secondary')+(!afterBonus?button('Ещё 12 вопросов!','bonus','ghost'):'')+(!state.visualDone?button('Визуальный раунд','visual-go','secondary'):'')+(!state.wordGame||state.wordGame.status==='playing'?button('Слово на $50','word-go','secondary'):'')+'</div><p class="small-note">Дополнительные вопросы можно сыграть за баллы, если все согласны. Можно закончить после любого из них.</p></div>');
+ stage.innerHTML=wrap('<div class="section-panel"><div class="round-icon">🏆</div><div class="eyebrow">'+(afterBonus?'БОНУСНЫЙ РАУНД ЗАВЕРШЁН':'39 ВОПРОСОВ ПОЗАДИ')+'</div><h1>Кто забирает<br>$'+prizeAmount()+'?</h1><p>Сложите все баллы на бумаге. Победитель — тот, у кого их больше всего.</p><div class="button-cluster">'+button('Объявить победителя','finish','primary large-start')+button('У нас ничья!','duel','secondary')+(!afterBonus?button('Ещё 12 вопросов!','bonus','ghost'):'')+(!state.visualDone?button('Визуальный раунд','visual-go','secondary'):'')+(!state.wordGame||state.wordGame.status==='playing'?button('Слово на $50','word-go','secondary'):'')+'</div><p class="small-note">Дополнительные вопросы можно сыграть за баллы, если все согласны. Можно закончить после любого из них.</p></div>');
  setFooter('Неравный счёт? Ничья решается одним самым точным ответом.',button('Назад','back','ghost'));
 }
 function renderFinish(){
@@ -468,7 +474,7 @@ function next(){
  swStartedAt=null;
  const p=plan();if(state.screen!=='play')return;
  if(current()?.kind==='word'&&ensureWord().status==='playing')return;
- if(current()?.part==='main'&&current()?.qnum===36)state.visualDone=true;
+ if(current()?.part==='main'&&current()?.qnum===39)state.visualDone=true;
  if(state.index>=p.length-1){state.screen=state.segment==='duel'?'finish':'break';if(state.segment==='bonus')state.bonusPlayed=true;state.revealed=false;state.memoryHidden=false;render();return;}
  state.index++;state.revealed=false;state.memoryHidden=false;render();
 }
